@@ -11,7 +11,7 @@ const { protect } = require('../middleware/authMiddleware');
 
 router.post('/addWorkout', protect, addWorkout);
 router.get('/getMyWorkouts', protect, getMyWorkouts);
-router.put('/updateWorkout/:id', protect, updateWorkout);
+router.patch('/updateWorkout/:id', protect, updateWorkout);
 router.delete('/deleteWorkout/:id', protect, deleteWorkout);
 router.patch('/completeWorkoutStatus/:id', protect, completeWorkoutStatus);
 

@@ -26,9 +26,11 @@ exports.addWorkout = async (req, res) => {
 exports.getMyWorkouts = async (req, res) => {
   try {
     const workouts = await Workout.find({ userId: req.user.id });
-    res.status(200).json(workouts);
+    return res.status(200).json({
+      workouts: workouts
+    });
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    return res.status(500).json({ message: 'Server Error', error: error.message });
   }
 };
 
@@ -41,7 +43,6 @@ exports.updateWorkout = async (req, res) => {
     const workout = await Workout.findById(req.params.id);
 
     if (workout) {
-      // Ensure the workout belongs to the user
       if (workout.userId.toString() !== req.user.id) {
         return res.status(401).json({ message: 'Not authorized' });
       }
@@ -50,14 +51,20 @@ exports.updateWorkout = async (req, res) => {
       workout.duration = duration || workout.duration;
 
       const updatedWorkout = await workout.save();
-      res.status(200).json(updatedWorkout);
+
+
+      return res.status(200).json({
+        message: 'Workout updated successfully',
+        updatedWorkout: updatedWorkout
+      });
     } else {
-      res.status(404).json({ message: 'Workout not found' });
+      return res.status(404).json({ message: 'Workout not found' });
     }
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    return res.status(500).json({ message: 'Server Error', error: error.message });
   }
 };
+
 
 // @desc    Delete a workout
 // @route   DELETE /workouts/deleteWorkout/:id
@@ -73,7 +80,7 @@ exports.deleteWorkout = async (req, res) => {
       }
 
       await workout.deleteOne();
-      res.status(200).json({ message: 'Workout removed' });
+      res.status(200).json({ message: 'Workout deleted successfully' });
     } else {
       res.status(404).json({ message: 'Workout not found' });
     }
