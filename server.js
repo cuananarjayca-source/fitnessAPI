@@ -19,7 +19,7 @@ app.use(express.json()); // Parse JSON bodies
 
 
 // Mount routes here
-app.use('/api/auth', authRoutes);
+app.use('/users', authRoutes);
 app.use('/workouts', workoutRoutes);
 
 // Basic health check route

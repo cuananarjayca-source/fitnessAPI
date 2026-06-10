@@ -58,3 +58,24 @@ exports.login = async (req, res) => {
     return res.status(500).json({ message: 'Server Error', error: error.message });
   }
 };
+
+exports.getUserDetails = async (req, res) => {
+  try {
+
+    if (!req.user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+
+    return res.status(200).json({
+      user: {
+        _id: req.user._id,
+        email: req.user.email,
+        isAdmin: req.user.isAdmin || false,
+        __v: req.user.__v ?? 0
+      }
+    });
+  } catch (error) {
+    return res.status(500).json({ message: 'Server Error', error: error.message });
+  }
+};
