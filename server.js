@@ -16,6 +16,9 @@ const app = express();
 app.use(cors()); // 2. Enable CORS for all incoming requests
 app.use(express.json()); // Parse JSON bodies
 
+// Mount routes here
+app.use('/api/auth', require('./routes/authRoutes'));
+
 // Basic health check route
 app.get('/', (req, res) => {
   res.status(200).json({ success: true, message: 'Welcome to the Fitness API' });
