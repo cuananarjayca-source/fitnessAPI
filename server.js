@@ -1,10 +1,10 @@
+require('dotenv').config();
 const express = require('express');
-const dotenv = require('dotenv');
 const cors = require('cors'); // 1. Import CORS
 const connectDB = require('./config/db');
 
-// Load environment variables
-dotenv.config();
+const authRoutes = require('./routes/authRoutes');
+const workoutRoutes = require('./routes/workoutRoutes');
 
 // Connect to Database
 connectDB();
@@ -16,8 +16,11 @@ const app = express();
 app.use(cors()); // 2. Enable CORS for all incoming requests
 app.use(express.json()); // Parse JSON bodies
 
+
+
 // Mount routes here
-app.use('/api/auth', require('./routes/authRoutes'));
+app.use('/api/auth', authRoutes);
+app.use('/workouts', workoutRoutes);
 
 // Basic health check route
 app.get('/', (req, res) => {
@@ -25,7 +28,9 @@ app.get('/', (req, res) => {
 });
 
 // Define the port (Aligned to your .env setup)
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 4001;
+console.log("Environment Port:", process.env.PORT);
+console.log("Listening Port:", PORT);
 
 // Start the server
 app.listen(PORT, () => {

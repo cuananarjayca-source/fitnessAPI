@@ -1,5 +1,7 @@
 const User = require('../models/User');
 const jwt = require('jsonwebtoken');
+const { protect } = require('../middleware/authMiddleware');
+
 
 // Helper function to generate JWT
 const generateToken = (id) => {
@@ -8,7 +10,8 @@ const generateToken = (id) => {
 
 // @desc    Register a new user
 // @route   POST /api/auth/register
-exports.register = async (req, res) => {
+// Add 'next' as the third argument here
+exports.register = async (req, res, next) => {
   try {
     const { name, email, password } = req.body;
 
@@ -21,16 +24,21 @@ exports.register = async (req, res) => {
     // Create user
     const user = await User.create({ name, email, password });
 
-    res.status(201).json({
+    return res.status(201).json({
       _id: user.id,
       name: user.name,
       email: user.email,
       token: generateToken(user._id),
     });
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    // Forward the error to Express's global error handler
+    if (typeof next === 'function') {
+      return next(error);
+    }
+    return res.status(500).json({ message: 'Server Error', error: error.message });
   }
 };
+
 
 // @desc    Authenticate a user
 // @route   POST /api/auth/login
